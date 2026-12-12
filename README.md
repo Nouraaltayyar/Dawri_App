@@ -1,103 +1,134 @@
-# dawri_app - a Queue Management Application
+# Dawri (دوري) — Smart Queue Management App
 
-“Dawri” is a smart mobile application designed to manage queues electronically in public spaces such as restaurants, clinics, banks, cafés, and events. The app aims to reduce waiting times, enhance user satisfaction, and improve service quality by allowing users to book their place in line, receive real-time updates, and prioritize access for the elderly and people with special needs. In line with Saudi Vision 2030, “Dawri” supports digital transformation by offering efficient, accessible, and user-friendly solutions for everyday challenges.
+> A cross-platform mobile app that lets people book their place in line and follow it in real time at clinics, restaurants, banks, cafés, and events, with built-in priority for the elderly and people with special needs.
 
-## Features
-- Prioritization of Special Cases: Gives priority to individuals with special needs and the elderly to ensure equitable service access.
-- Accurate Wait Time Estimates: Provides real-time, reliable wait time data to reduce appointment cancellations and enhance planning.
-- Real-Time Queue Notifications: Enhances user experience by sending timely updates about queue progress and position.
-- Service Quality Feedback: Allows users to rate their experience, helping to evaluate staff performance and improve service accuracy.
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?logo=firebase&logoColor=black)
+![License](https://img.shields.io/badge/License-MIT-green)
 
+Graduation project, Bachelor of Software Engineering, University of Hafr Al-Batin (2025).
+
+## The Problem
+
+Waiting in physical queues wastes time, makes crowds hard to manage, and is especially difficult for elderly people and people with special needs. Dawri moves the queue to the phone: users book remotely, see accurate wait estimates, and get notified when their turn is near. Aligned with Saudi Vision 2030's digital transformation goals.
+
+## Demo
+
+[▶️ Watch the live demo](https://drive.google.com/file/d/1M1HkChIGRLkLATgeTXBzpBWctz1Luyvp/view?usp=drivesdk)
 
 ## Screenshots
-![Home Screen](images/PHOTO-2025-05-05-21-59-08.jpeg)
-![Reservations](images/PHOTO-2025-05-05-22-05-21.jpeg)
-![Notification](images/PHOTO-2025-05-05-21-58-47.jpeg)
-![Queue](images/PHOTO-2025-05-05-22-05-21.jpeg)
-![Rate](images/PHOTO-2025-05-05-21-47-58.jpeg)
+
+| Home | Reservations | Notifications |
+|------|--------------|---------------|
+| <img src="images/PHOTO-2025-05-05-21-59-08.jpeg" width="200"> | <img src="images/PHOTO-2025-05-05-22-05-21.jpeg" width="200"> | <img src="images/PHOTO-2025-05-05-21-58-47.jpeg" width="200"> |
+
+| Rating |
+|--------|
+| <img src="images/PHOTO-2025-05-05-21-47-58.jpeg" width="200"> |
+
+## Features
+
+- **Priority for special cases:** equitable access for the elderly and people with special needs.
+- **Accurate wait-time estimates:** real-time data to help users plan and reduce cancellations.
+- **Real-time queue notifications:** live updates on queue progress and position.
+- **Service quality feedback:** users rate their experience, and average ratings help evaluate service.
+- **Three roles:** regular users, business owners (manage queues, add/edit locations, send notifications), and a system administrator.
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Mobile framework | Flutter (Dart) |
+| Backend & real-time sync | Firebase |
+| Authentication | Firebase Authentication |
+| Tooling | Android Studio / VS Code, Git & GitHub |
+
+## Project Structure
+
+```
+lib/
+├── admin/      # Screens and logic for the system administrator
+├── owner/      # Business owner screens: manage queues, locations, notifications
+├── services/   # Shared services (Auth, Firebase)
+├── main.dart   # App entry point
+└── ...         # User-facing pages: Home, Login/Signup, Onboarding,
+                # Reservations, Notifications, Rating & Feedback, Settings
+```
+
+Key files:
+
+- `Home.dart`: main user navigation
+- `ReservPage.dart` / `UpdatePage.dart` / `CReservPage.dart`: book, update, and confirm a queue spot
+- `My_reservation_page.dart`: the user's current reservation
+- `Notifications_page.dart`: queue notifications
+- `RatePage.dart` / `FeedBackPage.dart` / `DetailsReview.dart`: ratings, feedback, and average rating calculation
+- `firebase_options.dart`: Firebase configuration
 
 ## Getting Started
 
 ### Prerequisites
-- [Flutter SDK](https://flutter.dev/docs/get-started/install)
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install)
 - Dart
 - Android Studio or VS Code
+- A Firebase project (free tier is enough)
 
 ### Installation
 
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/Nouraaltayyar/Dawri_App.git
-
-2.	Navigate to the project directory:
-
-```sh
+```bash
+git clone https://github.com/Nouraaltayyar/Dawri_App.git
 cd Dawri_App
-```
-3.	Get the Flutter packages:
-
-```sh
 flutter pub get
 ```
-### Running the App
-1. Connect your device or start an emulator.
-2. Run the app
-   ```sh
-   flutter run
-   ```
 
-   ## Usage
+### Firebase Setup
 
-1. Launch the Dawri app on your device.
-2. Sign in or create a new account.
-3. Browse available queues for nearby locations.
-4. Book your place in a queue with a single tap.
-5. Monitor your position in real-time through notifications.
-6. Use special case options if applicable (e.g., elderly or individuals with special needs).
-7. After service, submit feedback to help improve service quality.
+The app needs a Firebase project to run:
 
-  ## Project Structure
+1. Create a project in the [Firebase Console](https://console.firebase.google.com/).
+2. Enable **Authentication** (Email/Password) and the database used by the app.
+3. Connect the app to your project:
 
-The following summarizes the key files and folders in the lib/ directory:
+```bash
+dart pub global activate flutterfire_cli
+flutterfire configure
+```
 
-### Folders:
-	•	admin/ – Screens and logic for the system administrator.
-	•	owner/ – Screens for business owners to manage queues and add+edit location and send notifications.
-	•	services/ – Shared services such as Auth and Firebase .
-	•	screenshots/ – Contains screenshots used in the README.
+This regenerates `lib/firebase_options.dart` for your own project.
 
-### Key Dart Files:
-	•	main.dart – The entry point of the app.
-	•	Home.dart – Main page with navigation for users.
-	•	Login.dart / Signup.dart – User authentication screens.
-	•	Welcome.dart – Welcome screen displayed on first launch.
-	•	Onboarding_content.dart / Onboarding_screen.dart – Onboarding content and layout.
-	•	My_reservation_page.dart – Displays the user’s current reservation.
-	•	Notifications_page.dart / Notifications_details.dart – Displays notifications and their details.
-	•	ReservPage.dart / UpdatePage.dart – Booking a queue and updating it.
-	•	RatePage.dart / FeedBackPage.dart – Pages for submitting user reviews.
-	•	Seeting.dart – App settings screen.
-	•	UsersPage.dart – Displays user account information.
-	•	AboutPage.dart – App information screen.
-	•	forgot.dart – Password recovery screen.
-	•	bankPage.dart / cafePage.dart / eventPage.dart / resturantPage.dart / 
-      Halthcarepage.dart – Screens for individual places.
-	•	bankPlacePage.dart / cafePlacePage.dart / eventPlacePage.dart / restaurantplacepage.dart / healthcareplacepage.dart – Lists of available places.
-	•	CReservPage.dart – Reservation confirmation screen.
-	•	DetailsReview.dart – Displays user review history and integrates the average rating calculation function.
-	•	firebase_options.dart – Firebase project configuration.
+### Run
 
-## Contributing
-1. Fork the repository.
-2. Create your feature branch (git checkout -b feature/awesome-features).
-3. Commit your changes (git commit -m 'Add awesome features').
-4. Push to the branch (git push origin feature/awesome-features).
-5. Open a Pull Request.
+```bash
+flutter run
+```
+
+## How to Use
+
+1. Launch the app and sign in or create an account.
+2. Browse available queues for nearby places.
+3. Book your place in line with a single tap.
+4. Follow your position through real-time notifications.
+5. Use the special-case option if applicable.
+6. After service, submit a rating and feedback.
+
+## What I Built
+
+- Designed and developed the Flutter app and its Firebase integration.
+- Implemented real-time queue synchronization and notification workflows.
+- Built priority handling for the elderly and people with special needs.
+- Built the rating system with average-rating calculation.
+
+## Future Improvements
+
+- Estimated wait time based on historical service data
+- Arabic / English language switching
+- Push notifications via Firebase Cloud Messaging
 
 ## License
-Distributed under the MIT License. See LICENSE for more information.
+
+Distributed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ## Contact
-[dawri_app@gmail.com](mailto:dawri_app@gmail.com)
 
-Project Link: [https://github.com/Nouraaltayyar/Dawri_App](https://github.com/Nouraaltayyar/Dawri_App)
+**Norah Saleh Altayar** · Naaltayyar@outlook.com
